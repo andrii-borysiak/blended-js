@@ -251,6 +251,40 @@
 //   return result;
 // }
 
+/*Task-13*/
+// Створіть об'єкт calculator з наступними методами:
+// read(a, b) - приймає два аргумента і зберігає їх як властивості об'єкта,
+// sum() - повертає сумму збереженних значень (з перевіркою на наявність властивостей в об'єкті),
+// mult() - перемножає збереженні значення і повертає результат (з перевіркою на наявність властивостей в об'єкті),
+// винесіть перевірку на наявність властивостей в об'єкті в окремий метод exist().
+
+// Якщо вказані властивості в обʼєкті відсутні (тобто метод exist повертає false),
+// методи sum і mult мають повертати рядок 'No such propeties'
+
+// const calculator = {
+//   read(a, b) {
+//     this.a = a;
+//     this.b = b;
+//   },
+//   sum() {
+//     if (this.exist()) {
+//       return this.a + this.b;
+//     } else {
+//       return 'No such properties';
+//     }
+//   },
+//   mult() {
+//     if (this.exist()) {
+//       return this.a * this.b;
+//     } else {
+//       return 'No such properties';
+//     }
+//   },
+//   exist() {
+//     return this.a && this.b;
+//   },
+// };
+
 /*Task-14*/
 // Напишіть функцію calcTotalPrice(fruits, fruitName),
 // яка приймає массив об'єктів (fruits) і рядок з назвою фрукта (fruitName).
@@ -278,3 +312,158 @@
 //   }
 //   return total;
 // }
+
+/* Task-15 */
+// Створіть об'єкт car з методами:
+//
+// start() - запускає автомобіль,
+// stop() - зупиняє автомобіль,
+// accelerate(speed) - збільшує швидкість,
+// brake(speed) - зменшує швидкість,
+// getSpeed() - повертає поточну швидкість,
+// getStatus() - повертає статус автомобіля.
+//
+// Умови:
+// 1. Автомобіль спочатку вимкнений.
+// 2. Не можна прискорювати вимкнений автомобіль.
+// 3. Швидкість не може бути меншою за 0.
+// 4. Після stop() швидкість повинна дорівнювати 0.
+//
+
+// const car = {
+//   isStarted: false,
+//   currentSpeed: 0,
+//   start() {
+//     this.isStarted = true;
+//     return this;
+//   },
+//   stop() {
+//     this.isStarted = false;
+//     this.currentSpeed = 0;
+//     return this;
+//   },
+//   accelerate(speed) {
+//     if (this.isStarted) {
+//       this.currentSpeed += speed;
+//     }
+//   },
+//   brake(speed) {
+//     if (this.currentSpeed > speed) {
+//       this.currentSpeed -= speed;
+//       return this;
+//     } else {
+//       this.stop();
+//     }
+//   },
+//   getSpeed() {
+//     return this.currentSpeed;
+//   },
+//   getStatus() {
+//     return this.isStarted;
+//   },
+// };
+
+/* Task-16 */
+// Створіть об'єкт student з методами:
+//
+// setGrades(math, english, physics) - зберігає три оцінки,
+// getAverage() - повертає середню оцінку,
+// getMinGrade() - повертає найменшу оцінку,
+// getMaxGrade() - повертає найбільшу оцінку,
+// isExcellent() - перевіряє, чи всі оцінки не менші за 10.
+//
+// Умови:
+// 1. Оцінки повинні бути від 1 до 12.
+// 2. Якщо оцінки не задані, методи повертають "No grades".
+//
+// const student = {
+//   grades: [],
+
+//   setGrades(...args) {
+//     // rest
+//     for (const item of args) {
+//       if (item > 0 && item <= 12) {
+//         this.grades.push(item);
+//       }
+//     }
+//   },
+
+//   getAverage() {
+//     let sum = 0;
+//     for (const item of this.grades) {
+//       sum += item;
+//     }
+//     return this.grades.length > 0
+//       ? Math.round(sum / this.grades.length)
+//       : 'No grades';
+//   },
+
+//   getMinGrade() {
+//     return this.grades.length > 0 ? Math.min(...this.grades) : 'No grades'; // spread
+//   },
+
+//   getMaxGrade() {
+//     return this.grades.length > 0 ? Math.max(...this.grades) : 'No grades'; // spread
+//   },
+
+//   isExcellent() {
+//     if (this.grades.length === 0) {
+//       return 'No grades';
+//     }
+//     for (const item of this.grades) {
+//       if (item < 10) {
+//         return false;
+//       }
+//     }
+//     return true;
+//   },
+// };
+
+/* Task-17 */
+// Створіть об'єкт warehouse з методами:
+//
+// addProduct(name, quantity) - додає товар,
+// removeProduct(name, quantity) - зменшує кількість товару,
+// getQuantity(name) - повертає кількість товару,
+// getTotalQuantity() - повертає загальну кількість усіх товарів,
+// getProductCount() - повертає кількість різних товарів.
+//
+// Умови:
+// 1. Кожен товар зберігається як окрема властивість об'єкта.
+// 2. Якщо товар уже існує, збільшуємо його кількість.
+// 3. Якщо товару немає, створюємо нову властивість.
+// 4. Не можна видалити більше товару, ніж є.
+// 5. Для підрахунку кількості товарів використовуйте Object.keys().
+//
+// const warehouse = {
+//   addProduct(name, quantity) {
+//     this[name] = quantity;
+//   },
+//   remove(name, quantity) {
+//     this[name] -= quantity;
+//   },
+//   getQuantity(name) {
+//     if (!this[name]) {
+//       return 'No such product';
+//     }
+//     return this[name];
+//   },
+//   getTotalQuantity() {
+//     let total = 0;
+//     for (const value of Object.values(this)) {
+//       if (typeof value === 'number') {
+//         total += value;
+//       }
+//     }
+//     return total;
+//   },
+//   getProductCount() {
+//     let counter = 0;
+//     for (const value of Object.values(this)) {
+//       if (typeof value === 'number') {
+//         count++;
+//       }
+//     }
+//     return counter;
+//   },
+// };
