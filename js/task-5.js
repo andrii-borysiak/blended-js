@@ -467,3 +467,54 @@
 //     return counter;
 //   },
 // };
+
+/* Task-18 */
+// Створіть об'єкт parking з методами:
+//
+// park(carNumber) - додає автомобіль на парковку,
+// leave(carNumber) - видаляє автомобіль,
+// isParked(carNumber) - перевіряє наявність автомобіля,
+// getFreePlaces() - повертає кількість вільних місць,
+// getParkedCars() - повертає кількість автомобілів,
+// getParkingInfo() - виводить інформацію про парковку.
+//
+// Умови:
+// 1. Парковка має 5 місць.
+// 2. Номер автомобіля є ключем об'єкта.
+// 3. Значення властивості може бути true.
+// 4. Не можна додати автомобіль, якщо парковка заповнена.
+// 5. Не можна додати автомобіль, який уже припаркований.
+// 6. Для підрахунку автомобілів використовуйте Object.keys().
+//
+// const parking = {
+//   park(carNumber) {
+//     if (this[carNumber] === undefined && this.getFreePlaces() > 0) {
+//       this[carNumber] = true;
+//     }
+//   },
+//   leave(carNumber) {
+//     if (this[carNumber]) {
+//       delete this[carNumber];
+//     }
+//   },
+//   isParked(carNumber) {
+//     return this[carNumber] ? true : false;
+//   },
+//   getFreePlaces() {
+//     return 5 - this.getParkedCars().length;
+//   },
+//   getParkedCars() {
+//     const parked = [];
+//     for (const key of Object.keys(this)) {
+//       if (typeof this[key] === 'boolean') {
+//         parked.push(key);
+//       }
+//     }
+//     return parked;
+//   },
+//   getParkingInfo() {
+//     console.log(
+//       `Всього місць - 5\nВільні місця - ${this.getFreePlaces()}\nПрипарковані автомобілі:\n${this.getParkedCars().join('\n')}`
+//     );
+//   },
+// };
